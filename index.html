@@ -136,7 +136,22 @@
         margin-top: 20px;
         margin-bottom: 40px;
       }
-
+      .box{z-index:9999;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:white;
+border-radius:30px;
+padding:10px;
+width:350px;
+height:200px;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%, -50%);
+box-shadow: 0px 4px 20px rgba(0,0,0,0.2);
+flex-wrap:auto;}
       .social-icons a {
         display: flex;
         justify-content: center;
@@ -382,7 +397,7 @@
               <button type="button">Hire Me</button>
             </div>
             <div class="bt">
-              <a href="#portfolio">See projects</a> 
+              <a href="#">See projects</a> 
             </div>
           </div>
           
@@ -422,10 +437,10 @@
         <!-- প্রজেক্ট ১ -->
         <div class="project-card">
           <div class="Otp"><i class="fa-solid fa-key"></i></div>
-          <h3 style="font-family:poppins; color:white;">Modern Login Box</h3>
-          <p style="color:#ddd;">Modern login box and custom alert box Visit this link below.</p>
+          <h3 style="font-family:poppins; color:white;">OTP Input Page</h3>
+          <p style="color:#ddd;">A secure 5-digit verification page with auto-focus shifting and validation logic.</p>
           <div class="t">
-            <a href="https://mohammadallsani858-collab.github.io/Modern-Login-Box/" target="_blank">Live Demo</a>
+            <a href="#">Live Demo</a>
           </div>
         </div>
         
@@ -435,7 +450,7 @@
           <h3 style="font-family:poppins; color:white;">To Do List</h3>
           <p style="color:#ddd;">A dynamic task management web app to add, complete, and delete daily goals.</p>
           <div class="t">
-            <a href="https://mohammadallsani858-collab.github.io/To-do-list/" target="_blank">Live Demo</a>
+            <a href="#">Live Demo</a>
           </div>
         </div>
       </div>
@@ -456,13 +471,39 @@
         </div>
         
         <form class="contact-to" onsubmit="event.preventDefault();">
-          <input type="text" placeholder="Your name" required>
-          <input type="email" placeholder="Your Email" required>
-          <textarea placeholder="Your Message" rows="4" required></textarea>
-          <button type="submit">Send Message</button> 
+          <input type="text" placeholder="Your name" required id="input">
+          <input type="email" placeholder="Your Email" required id="email">
+          <textarea placeholder="Your Message" rows="4" required id="text"></textarea>
+          <button type="submit" id="submit">Send Message</button> 
         </form>
       </div>
-
+      <div class="box" id="box" style="display:none;"> 
+        <p id="p" style="text-align:center;">sani</p>
+        <button id="back">Ok</button>
+      </div>
     </div>
+    <script>
+      const btn = document.getElementById("submit");
+      const backBtn = document.getElementById("back");
+      const name = document.getElementById("input");
+      const Box = document.getElementById("box");
+      const p = document.getElementById("p");
+      const email = document.getElementById("email");
+      const text = document.getElementById("text");
+      btn.addEventListener("click", function(){
+        let nameValue = name.value;
+        let emailValue = email.value;
+         let textValue = text.value;
+        if(nameValue === "" || emailValue === "" || textValue === ""){
+          Box.style.display = "none";
+        }else{
+          Box.style.display = "flex";
+          p.innerText = `ধন্যবাদ ${nameValue} ভাই, আপনার মেসেজটি সফলভাবে পাঠানো হয়েছে!`;
+        }
+      });
+      backBtn.addEventListener("click", function(){
+         Box.style.display = "none";
+      });
+    </script>
   </body>
 </html>
